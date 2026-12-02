@@ -81,13 +81,13 @@
        obs prior filters:  
        # Regional Domain Check
        - filter: Bounds Check
-         filter variables: 
+         filter variables:
          - name: windEastward
          - name: windNorthward
          test variables:
          - name: GeoVaLs/observable_domain_mask
            flag all filter variables if any test variable is out of bounds: true
-           minvalue: 0.0 
+           minvalue: 0.0
            maxvalue: 0.5
        # Initial errror assignment
        - filter: Perform Action
@@ -125,42 +125,6 @@
        # Observation Post Filters (QC)
        # -------------------------------         
        obs post filters:
-       ## dynamic observation error (DOE)
-       # step1: save OmB
-       - filter: Variable Assignment
-         assignments:
-         - name: OmB/windEastward
-           type: float
-           function:
-             name: ObsFunction/Arithmetic
-             options:
-               variables: [ObsValue/windEastward, HofX/windEastward]
-               coefs: [1.0, -1.0]
-       - filter: Variable Assignment
-         assignments:
-         - name: OmB/windNorthward
-           type: float
-           function:
-             name: ObsFunction/Arithmetic
-             options:
-               variables: [ObsValue/windNorthward, HofX/windNorthward]
-               coefs: [1.0, -1.0]
-       # step2: assign dynamic obs error              
-       - filter: Perform Action
-         filter variables:
-         - name: windEastward
-         - name: windNorthward
-         action:
-           name: assign error
-           error function:
-             name: ObsFunction/Arithmetic
-             options:
-               variables: [OmB/windEastward, OmB/windNorthward]
-               coefs: [1.0, 1.0]
-               exponents: [2, 2]
-               total coefficient: 0.5
-               total exponent: 0.5
-               intercept: 0.85
        ##  error inflation based on pressure check (setupw.f90)
        - filter: Perform Action
          filter variables:
@@ -196,13 +160,13 @@
          test variables:
          - name: ObsErrorData/windEastward
          minvalue: 0.0
-         maxvalue: 1000. 
+         maxvalue: 1000.
        # Bounds Check (ObsValue)
-       - filter: Bounds Check 
+       - filter: Bounds Check
          apply at iterations: 0,1
-         filter variables: 
+         filter variables:
          - name: windEastward
-         - name: windNorthward 
+         - name: windNorthward
          minvalue: -200.
          maxvalue: 200.
        ## Gross Error Check
@@ -214,7 +178,7 @@
          - name: ObsFunction/WindsSPDBCheck
            options:
              wndtype:         [ 238 ]
-             cgross:          [ 2.0 ]
+             cgross:          [ 4.0 ]
              error_min:       [ 1.4 ]
              error_max:       [ 6.1 ]
              variable: windEastward
@@ -231,7 +195,7 @@
          - name: ObsFunction/WindsSPDBCheck
            options:
              wndtype:         [ 238 ]
-             cgross:          [ 2.0 ]
+             cgross:          [ 4.0 ]
              error_min:       [ 1.4 ]
              error_max:       [ 6.1 ]
              variable: windNorthward
@@ -249,7 +213,7 @@
          - name: ObsFunction/WindsSPDBCheck
            options:
              wndtype:         [ 238 ]
-             cgross:          [ 1.4 ]
+             cgross:          [ 2.8 ]
              error_min:       [ 1.4 ]
              error_max:       [ 6.1 ]
              variable: windEastward
@@ -266,7 +230,7 @@
          - name: ObsFunction/WindsSPDBCheck
            options:
              wndtype:         [ 238 ]
-             cgross:          [ 1.4 ]
+             cgross:          [ 2.8 ]
              error_min:       [ 1.4 ]
              error_max:       [ 6.1 ]
              variable: windNorthward

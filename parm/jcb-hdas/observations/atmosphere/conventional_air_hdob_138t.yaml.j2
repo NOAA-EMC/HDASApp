@@ -126,30 +126,6 @@
            flag all filter variables if any test variable is out of bounds: true
            minvalue: 0.0
            maxvalue: 0.5
-       ## dynamic observation error (DOE)
-       # step1: save OmB
-       - filter: Variable Assignment
-         assignments:
-         - name: OmB/airTemperature
-           type: float
-           function:
-             name: ObsFunction/Arithmetic
-             options:
-               variables: [ObsValue/airTemperature, HofX/airTemperature]
-               coefs: [1.0, -1.0]
-       # step2: assign dynamic obs error              
-       - filter: Perform Action
-         filter variables:
-         - name: airTemperature
-         action:
-           name: assign error
-           error function:
-             name: ObsFunction/Arithmetic
-             options:
-               variables: [OmB/airTemperature]
-               absolute value: [true]     
-               total coefficient: 0.75
-               intercept: 0.2
        ##  error inflation based on pressure check (setupt.f90)
        - filter: Perform Action
          filter variables:
@@ -166,6 +142,7 @@
                inflation factor: 8.0
        # Bounds Check (ObsError)
        - filter: Bounds Check
+         apply at iterations: 0,1
          filter variables:
          - name: airTemperature
          test variables:
@@ -174,6 +151,7 @@
          maxvalue: 1000
        # Bounds Check (ObsValue)
        - filter: Bounds Check
+         apply at iterations: 0,1
          filter variables:
          - name: airTemperature
          minvalue: 100

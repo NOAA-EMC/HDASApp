@@ -86,7 +86,7 @@
            is_in: 138
          action:
            name: assign error
-           error parameter: 0.7
+           error parameter: 0.07
        ## error inflation if observation QM is 3 or 7 (read_fl_hdob.f90)
        - filter: Perform Action
          filter variables:
@@ -110,28 +110,6 @@
            flag all filter variables if any test variable is out of bounds: true
            minvalue: 0.0
            maxvalue: 0.5
-       ## dynamic observation error (DOE)
-       - filter: Variable Assignment
-         assignments:
-         - name: OmB/specificHumidity
-           type: float
-           function:
-             name: ObsFunction/Arithmetic
-             options:
-               variables: [ObsValue/specificHumidity, HofX/specificHumidity]
-               coefs: [1.0, -1.0]
-       - filter: Perform Action
-         filter variables:
-         - name: specificHumidity
-         action:
-           name: assign error
-           error function:
-             name: ObsFunction/Arithmetic
-             options:
-               variables: [OmB/specificHumidity]
-               absolute value: [true]
-               total coefficient: 0.65
-               intercept: 0.0003
        ##  error inflation based on pressure check (setupq.f90)
        - filter: Perform Action
          filter variables:
@@ -225,7 +203,7 @@
          where:
          - variable: QualityMarker/specificHumidity
            is_in: 3
-        - variable: ObsErrorData/specificHumidity
+         - variable: ObsErrorData/specificHumidity
            value: is_valid
          action:
            name: reject
