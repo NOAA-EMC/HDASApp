@@ -23,10 +23,12 @@
            max pool size: {{POOL_SIZE}}
          observed variables: [windEastward, windNorthward]
          simulated variables: [windEastward, windNorthward]
+       get values:
+         time interpolation: linear
        obs operator:
          name: VertInterp
          hofx_scaling: true
-         hofx scaling field: ratio_of_wind_at_surface_adjacent_layer_to_wind_at_10m
+         hofx scaling field: ratio_of_wind_at_10m_to_wind_at_surface_adjacent_layer
          hofx scaling field group: GeoVaLs
          vertical coordinate: air_pressure
          observation vertical coordinate: pressure

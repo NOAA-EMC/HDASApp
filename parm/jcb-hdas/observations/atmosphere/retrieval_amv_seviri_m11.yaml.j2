@@ -13,7 +13,6 @@
            engine:
              type: H5File
              obsfile: hofx/diag_retrieval_amv_seviri_m11_t{{HH}}z.nc
-             allow overwrite: true
            write multiple files: false
          io pool:
            max pool size: {{POOL_SIZE}}
@@ -21,6 +20,8 @@
  
        # Observation Operator
        # --------------------
+       get values:
+         time interpolation: linear
        obs operator:
          name: VertInterp
          hofx scaling field: SurfaceWindScalingPressure

@@ -13,13 +13,14 @@
            engine:
              type: H5File
              obsfile: hofx/diag_retrieval_amv_abi_goes-19_t{{HH}}z.nc
-             allow overwrite: true
            write multiple files: false
          io pool:
            max pool size: {{POOL_SIZE}}
          simulated variables: [windEastward, windNorthward]
        # Observation Operator
        # --------------------
+       get values:
+         time interpolation: linear
        obs operator:
          name: VertInterp
          hofx scaling field: SurfaceWindScalingPressure
