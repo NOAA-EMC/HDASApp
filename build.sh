@@ -179,6 +179,12 @@ fi
 
 CMAKE_OPTS+=" -DMPIEXEC_MAX_NUMPROCS:STRING=120 -DBUILD_HAFS_TEST=$BUILD_HAFS_TEST"
 
+module unload atlas
+unset atlas_ROOT atlas_DIR Atlas_ROOT
+
+CMAKE_OPTS+=" -DBUNDLE_SKIP_ATLAS=OFF"
+CMAKE_OPTS+=" -DENABLE_TESSELATION=ON"
+
 # Configure
 echo "Configuring ... `date`"
 set -x

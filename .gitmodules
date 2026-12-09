@@ -62,3 +62,6 @@
 	path = parm/jcb-algorithms
 	url = https://github.com/noaa-emc/jcb-algorithms
         branch = develop
+[submodule "sorc/atlas"]
+	path = sorc/atlas
+	url = https://github.com/ecmwf/atlas.git
