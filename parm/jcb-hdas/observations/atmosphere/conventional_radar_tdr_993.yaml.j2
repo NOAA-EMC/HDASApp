@@ -22,9 +22,13 @@
        get values:
          time interpolation: linear
        obs operator:
-         name: RadarRadialVelocity
+         name: RadarDopplerWind
+         vertical coordinate for horizontal wind: height_above_mean_sea_level
+         vertical coordinate for vertical wind: height_above_mean_sea_level
        linear obs operator:
-         name: RadarRadialVelocity
+         name: RadarDopplerWind
+         vertical coordinate for horizontal wind: height_above_mean_sea_level
+         vertical coordinate for vertical wind: height_above_mean_sea_level
        obs error:
          covariance model: diagonal
        obs pre filters:
