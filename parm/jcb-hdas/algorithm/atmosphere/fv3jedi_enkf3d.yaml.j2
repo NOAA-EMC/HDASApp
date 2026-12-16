@@ -52,6 +52,12 @@ output:
 {% include output_file %}
 {% endfilter %}
 
+output ensemble increments:
+{% filter indent(width=2) %}
+{% set output_ensemble_increments_file = output_ensemble_increments_file|default(model_component ~ 'final_increment_enkf3d', true) ~ '.yaml.j2' %}
+{% include output_ensemble_increments_file %}
+{% endfilter %}
+
 output mean prior:
   filetype: fms restart
   datapath: ./
