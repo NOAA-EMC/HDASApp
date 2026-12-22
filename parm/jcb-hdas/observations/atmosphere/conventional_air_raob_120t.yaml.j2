@@ -238,6 +238,16 @@
              options:
                variable: airTemperature
                inflation factor: 8.0
+       # Reject missing/invalid ObsErrorData after inflation
+       - filter: Domain Check
+         filter variables:
+         - name: airTemperature
+         where:
+         - variable:
+             name: ObsErrorData/airTemperature
+           value: is_not_valid
+         action:
+           name: reject
        # Bounds Check (ObsError)
        - filter: Bounds Check
          apply at iterations: 0,1

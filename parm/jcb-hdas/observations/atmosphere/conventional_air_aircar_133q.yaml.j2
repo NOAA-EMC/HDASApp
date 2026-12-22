@@ -116,6 +116,16 @@
              options:
                inflate variables: [specificHumidity]
                pressure: MetaData/pressure
+       # Reject missing/invalid ObsErrorData after inflation
+       - filter: Domain Check
+         filter variables:
+         - name: specificHumidity
+         where:
+         - variable:
+             name: ObsErrorData/specificHumidity
+           value: is_not_valid
+         action:
+           name: reject
        # Error inflation when QualityMarker == 3 (read_prepbufr.f90)
        - filter: Perform Action
          filter variables:

@@ -297,6 +297,26 @@
              options:
                inflate variables: [windNorthward]
                pressure: MetaData/pressure
+       # Reject missing/invalid ObsErrorData after inflation
+       - filter: Domain Check
+         filter variables:
+         - name: windEastward
+         where:
+         - variable:
+             name: ObsErrorData/windEastward
+           value: is_not_valid
+         action:
+           name: reject
+       # Reject missing/invalid ObsErrorData after inflation
+       - filter: Domain Check
+         filter variables:
+         - name: windNorthward
+         where:
+         - variable:
+             name: ObsErrorData/windiNorthward
+           value: is_not_valid
+         action:
+           name: reject
        # Observation Post Filters (QC)
        # -------------------------------
        obs post filters:

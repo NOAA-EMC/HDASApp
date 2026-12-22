@@ -210,7 +210,16 @@
              options:
                inflate variables: [specificHumidity]
                pressure: MetaData/pressure
-
+       # Reject missing/invalid ObsErrorData after inflation
+       - filter: Domain Check
+         filter variables:
+         - name: specificHumidity
+         where:
+         - variable:
+             name: ObsErrorData/specificHumidity
+           value: is_not_valid
+         action:
+           name: reject
        # Observation Post Filters (QC)
        # -------------------------------
        obs post filters:
